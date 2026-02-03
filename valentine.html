@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: Arial, sans-serif;
+overflow: hidden;
+}
+
+.card {
+background: white;
+padding: 30px;
+border-radius: 20px;
+text-align: center;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+width: 90%;
+max-width: 350px;
+position: relative;
+}
+
+h1 {
+color: #ff4d6d;
+margin-bottom: 15px;
+}
+
+p {
+font-size: 15px;
+color: #444;
+line-height: 1.5;
+}
+
+button {
+padding: 12px 25px;
+font-size: 16px;
+border: none;
+border-radius: 25px;
+cursor: pointer;
+margin-top: 10px;
+}
+
+.yes {
+background: #ff4d6d;
+color: white;
+}
+
+.next {
+background: #ff4d6d;
+color: white;
+}
+
+.no {
+background: #ddd;
+position: absolute;
+left: 20px;
+top: 130px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+<h1>💘 Riii, will you be my Valentine? 💘</h1>
+<button class="yes" onclick="yesClick()">Yes ❤️</button>
+<button class="no" id="noBtn">No 😢</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const card = document.getElementById("card");
+
+function randomMove() {
+const maxX = card.clientWidth - noBtn.offsetWidth;
+const maxY = card.clientHeight - noBtn.offsetHeight;
+
+const x = Math.random() * maxX;
+const y = Math.random() * maxY;
+
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+}
+
+setInterval(randomMove, 700);
+
+function yesClick() {
+card.innerHTML = `
+<h1>💖 Yayyy Santh ji I knew it 💖</h1>
+<img
+src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+style="width:220px; border-radius:15px; margin-top:10px;"
+>
+<button class="next" onclick="showNote()">Next ➜</button>
+`;
+}
+
+function showNote() {
+card.innerHTML = `
+<h1>For You ❤️</h1>
+<p>
+Rii,
+Heng helbeku yen helbeku gotila but one thing is that "I LOVE U" Sooo Muchhh Nim kopa
+nim love yella nang ista I enjoy everthing with u and nim jote kaliyo yella kshana nu nang tumba special
+I will treasure it forever Love u my hardworking Yajmanre. 💌
+</p>
+`;
+}
+</script>
+
+</body>
+</html>
